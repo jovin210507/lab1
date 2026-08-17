@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Reader — A Broadsheet of Books</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="paper">
+
+  <!-- ============================= MASTHEAD ============================= -->
+  <header class="masthead" role="banner">
+    <div class="masthead-topline">
+      <span>ESTABLISHED IN CODE, MMXXVI</span>
+      <span class="masthead-topline-center">A CATALOGUE OF FINE BOOKS, PRINTED DAILY</span>
+      <span>PRICE: FREE</span>
+    </div>
+
+    <div class="masthead-main">
+      <button type="button" id="clippingsToggle" class="clippings-toggle" aria-haspopup="dialog" aria-controls="scrapbookPanel" aria-expanded="false" aria-label="Open my clippings scrapbook, 0 saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="scissors-icon">
+          <circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <circle cx="6" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <line x1="8" y1="7.5" x2="21" y2="18" stroke="currentColor" stroke-width="1.6"></line>
+          <line x1="8" y1="16.5" x2="21" y2="6" stroke="currentColor" stroke-width="1.6"></line>
+        </svg>
+        <span>MY CLIPPINGS</span>
+        <span class="clip-count-badge" id="clipCountBadge">0</span>
+      </button>
+
+      <h1 class="nameplate"><a href="index.html">The Daily Reader</a></h1>
+
+      <p class="masthead-tag">&ldquo;All the Books Fit to Print&rdquo;</p>
+    </div>
+
+    <div class="dateline-rule">
+      <span id="datelineEdition">VOL. I — NO. 52</span>
+      <span id="datelineDate">—</span>
+      <span id="datelineNote">CATALOGUE EDITION</span>
+    </div>
+  </header>
+
+  <!-- ============================= TOOLBAR ============================= -->
+  <div class="toolbar" role="search">
+    <div class="toolbar-inner">
+      <label class="visually-hidden" for="searchInput">Search the catalogue</label>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search titles, authors, or subjects…" autocomplete="off">
+
+      <label class="visually-hidden" for="genreSelect">Filter by section</label>
+      <select id="genreSelect" class="toolbar-select">
+        <option value="">All Sections</option>
+      </select>
+
+      <label class="visually-hidden" for="sortSelect">Sort order</label>
+      <select id="sortSelect" class="toolbar-select">
+        <option value="title-asc">Headline A–Z</option>
+        <option value="year-desc">Newest Edition</option>
+        <option value="year-asc">Oldest Edition</option>
+        <option value="rating-desc">Critics' Rating</option>
+        <option value="author-asc">Byline A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="result-count" id="resultCount" role="status" aria-live="polite">Loading the presses…</p>
+
+  <!-- ============================= MAIN ============================= -->
+  <main id="main">
+
+    <!-- Editor's Picks lead strip -->
+    <section class="editors-picks" id="editorsPicks" aria-labelledby="editorsPicksHeading">
+      <div class="section-flag">
+        <span id="editorsPicksHeading">Editor&rsquo;s Picks</span>
+      </div>
+      <div class="picks-grid" id="picksGrid"></div>
+    </section>
+
+    <hr class="rule-thick">
+
+    <!-- Catalogue -->
+    <section aria-labelledby="catalogueHeading">
+      <div class="section-flag">
+        <span id="catalogueHeading">Today&rsquo;s Full Catalogue</span>
+      </div>
+      <div class="catalogue-columns" id="bookGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No stories match your search. Try another headline, byline, or clear the section filter.</p>
+    </section>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <hr class="rule-thick">
+    <p class="footer-masthead">The Daily Reader</p>
+    <p>Printed on newsprint-grade CSS &middot; No presses, ink, or trees were harmed &middot; A student web-technology exercise</p>
+  </footer>
+</div>
+
+<!-- ============================= SCRAPBOOK PANEL ============================= -->
+<div class="scrapbook-backdrop" id="scrapbookBackdrop" hidden></div>
+<aside class="scrapbook-panel" id="scrapbookPanel" role="dialog" aria-modal="true" aria-labelledby="scrapbookTitle" hidden>
+  <div class="scrapbook-header">
+    <h2 id="scrapbookTitle">My Scrapbook</h2>
+    <button type="button" id="scrapbookClose" class="scrapbook-close" aria-label="Close scrapbook">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <p class="scrapbook-sub">Clippings you&rsquo;ve snipped from the daily catalogue.</p>
+  <div class="clippings-list" id="clippingsList"></div>
+</aside>
+
+<script src="js/books.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

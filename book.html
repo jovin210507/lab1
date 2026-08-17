@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article — The Daily Reader</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="paper">
+
+  <header class="masthead masthead-small" role="banner">
+    <div class="masthead-topline">
+      <span>ESTABLISHED IN CODE, MMXXVI</span>
+      <span class="masthead-topline-center">A CATALOGUE OF FINE BOOKS, PRINTED DAILY</span>
+      <span>PRICE: FREE</span>
+    </div>
+    <div class="masthead-main">
+      <button type="button" id="clippingsToggle" class="clippings-toggle" aria-haspopup="dialog" aria-controls="scrapbookPanel" aria-expanded="false" aria-label="Open my clippings scrapbook, 0 saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="scissors-icon">
+          <circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <circle cx="6" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <line x1="8" y1="7.5" x2="21" y2="18" stroke="currentColor" stroke-width="1.6"></line>
+          <line x1="8" y1="16.5" x2="21" y2="6" stroke="currentColor" stroke-width="1.6"></line>
+        </svg>
+        <span>MY CLIPPINGS</span>
+        <span class="clip-count-badge" id="clipCountBadge">0</span>
+      </button>
+      <h1 class="nameplate nameplate-small"><a href="index.html">The Daily Reader</a></h1>
+      <p class="masthead-tag">&ldquo;All the Books Fit to Print&rdquo;</p>
+    </div>
+    <div class="dateline-rule">
+      <span id="datelineEdition">VOL. I</span>
+      <span id="datelineNote">SPECIAL FEATURE</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <a href="index.html" class="back-link">&larr; Back to the Catalogue</a>
+
+    <div id="bookArticle"></div>
+
+    <section class="related-section" id="relatedSection" hidden>
+      <hr class="rule-thick">
+      <div class="section-flag"><span id="relatedHeading">More From This Desk</span></div>
+      <div class="related-columns" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <hr class="rule-thick">
+    <p class="footer-masthead">The Daily Reader</p>
+    <p>Printed on newsprint-grade CSS &middot; No presses, ink, or trees were harmed &middot; A student web-technology exercise</p>
+  </footer>
+</div>
+
+<div class="scrapbook-backdrop" id="scrapbookBackdrop" hidden></div>
+<aside class="scrapbook-panel" id="scrapbookPanel" role="dialog" aria-modal="true" aria-labelledby="scrapbookTitle" hidden>
+  <div class="scrapbook-header">
+    <h2 id="scrapbookTitle">My Scrapbook</h2>
+    <button type="button" id="scrapbookClose" class="scrapbook-close" aria-label="Close scrapbook">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <p class="scrapbook-sub">Clippings you&rsquo;ve snipped from the daily catalogue.</p>
+  <div class="clippings-list" id="clippingsList"></div>
+</aside>
+
+<script src="js/books.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>
